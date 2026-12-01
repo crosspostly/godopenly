@@ -9,7 +9,8 @@ form{background:#fff;border:1px solid #e6dcc8;border-radius:12px;padding:20px;ma
 input[type=email],input[type=text]{width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:1px solid #ccc;border-radius:8px;margin-bottom:10px}
 button{width:100%;background:#c9962f;color:#fff;border:0;padding:16px;font-size:18px;font-weight:bold;border-radius:8px;font-family:Arial,sans-serif;cursor:pointer}
 .small{font-size:13px;color:#777}.quote{border-left:3px solid #c9962f;padding-left:14px;font-style:italic;color:#444;margin:18px 0}
-</style></head><body data-page="seven-nights">
+</style><script defer src="https://cloud.umami.is/script.js" data-website-id="d464e493-442c-46c5-b28d-50d46b27ca6b"></script>
+</head><body data-page="seven-nights">
 <div class="kick">FREE BEDTIME GUIDE</div>
 <h1>Seven Nights of Scripture Over Your Child</h1>
 <p>Seven evenings. Three minutes each. One verse, one prayer, one small thing to do together — and the words to say out loud when you don't know what to say.</p>
@@ -46,6 +47,15 @@ try {
   var s = new URLSearchParams(location.search).get('src');
   if (s) { document.getElementById('src').value = s; }
 } catch (e) {}
+// funnel: form submit is the only conversion on this page
+document.addEventListener('submit', function (ev) {
+  try {
+    if (window.umami) {
+      var src = (document.getElementById('src') || {}).value || 'direct';
+      umami.track('signup', { src: src });
+    }
+  } catch (e) {}
+}, true);
 </script>
 <script src="counter.js" defer></script>
 </body></html>
